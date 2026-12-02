@@ -74,6 +74,7 @@ add_executable(Horizon
 
     # Engine Core
     src/Core/Engine.cpp
+    src/Core/Profiler.cpp
 
     # Editor
     src/Editor/Editor.cpp
@@ -221,15 +222,35 @@ target_include_directories(SceneStorageTest PRIVATE
 )
 
 # =====================================
+# PROFILER TEST
+# =====================================
+
+add_executable(ProfilerTest
+    tests/ProfilerTest.cpp
+    src/Core/Profiler.cpp
+)
+
+target_include_directories(ProfilerTest PRIVATE
+    include
+)
+
+
+# =====================================
 # AUTOMATED TESTING - CTEST
 # =====================================
 
 if(BUILD_TESTING)
 
+
     add_test(
         NAME CameraTest
         COMMAND CameraTest
     )
+
+    add_test(
+    NAME ProfilerTest
+    COMMAND ProfilerTest
+)
 
     add_test(
         NAME SceneSerializerTest
