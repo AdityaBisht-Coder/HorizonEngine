@@ -5,7 +5,7 @@
 <details>
 <summary><strong>Project snapshot</strong></summary>
 
-- **Current version:** 0.14.6
+- **Current version:** 0.14.7.1
 - **Language:** C++20
 - **Graphics API:** OpenGL 3.3 Core
 - **Editor UI:** Dear ImGui
@@ -90,6 +90,16 @@ Default scene storage location:
 
 ## Development history
 
+### v0.14.7.1 — Core Engine Profiler
+
+- Added a standalone engine Profiler class.
+- Added frame-time measurement in milliseconds.
+- Added rolling-window FPS calculation.
+- Added validation for invalid frame-time samples.
+- Added profiler reset and sample-count functionality.
+- Added automated Profiler regression tests.
+- Integrated Profiler.cpp into the engine build.
+
 ### v0.14.6 — Atomic Scene Saving & Regression Testing
 - Implemented atomic scene saving using a temporary file in the destination directory.
 - Added checked file writing and platform-specific destination replacement.
@@ -151,7 +161,7 @@ Earlier versions established the engine's window, input, camera, shader, mesh, m
 
 Planned milestones (subject to change):
 
-- **Next milestone:** Basic profiler — FPS, frame time, object count, and draw calls
+- **Next milestone:** Complete engine profiler integration — object count, draw calls, and Editor profiler panel
 - **0.15:** Asset management and model importing
 - **0.16:** Expanded scene editor workflows
 - **0.17:** Lighting and graphics settings
@@ -210,7 +220,7 @@ build\SceneSerializerTest.exe
 
 ## Development status
 
-Horizon Engine is an active experimental project. Version 0.14.6 focuses on scene reliability, atomic saving, regression testing, and editor scene workflows.
+Horizon Engine is an active experimental project. Version 0.14.7.1 introduces the core engine profiler, including rolling FPS calculation, frame-time measurement, and automated regression testing.
 
 This is **not yet a production-ready game engine**. APIs, editor workflows, and internal architecture may change as development continues. The current renderer uses OpenGL 3.3 and GLFW. Mobile support is a future architectural goal, not an implemented export target.
 
