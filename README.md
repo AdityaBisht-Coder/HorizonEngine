@@ -5,7 +5,7 @@
 <details>
 <summary><strong>Project snapshot</strong></summary>
 
-- **Current version:** 0.14.7.1
+- **Current version:** 0.14.7.2
 - **Language:** C++20
 - **Graphics API:** OpenGL 3.3 Core
 - **Editor UI:** Dear ImGui
@@ -89,6 +89,12 @@ Default scene storage location:
 `%LOCALAPPDATA%\HorizonEngine\Scenes\`
 
 ## Development history
+
+### v0.14.7.2 — Engine Profiler Integration
+
+- Integrated the Profiler into the Engine main loop.
+- Records the raw frame duration before the simulation delta-time clamp.
+- Exposes mutable and read-only profiler access through `Engine::getProfiler()`.
 
 ### v0.14.7.1 — Core Engine Profiler
 
@@ -220,7 +226,7 @@ build\SceneSerializerTest.exe
 
 ## Development status
 
-Horizon Engine is an active experimental project. Version 0.14.7.1 introduces the core engine profiler, including rolling FPS calculation, frame-time measurement, and automated regression testing.
+Horizon Engine is an active experimental project. Version 0.14.7.2 integrates the core profiler into the engine loop, records raw frame durations, and exposes profiler access through the Engine API, including rolling FPS calculation, frame-time measurement, and automated regression testing.
 
 This is **not yet a production-ready game engine**. APIs, editor workflows, and internal architecture may change as development continues. The current renderer uses OpenGL 3.3 and GLFW. Mobile support is a future architectural goal, not an implemented export target.
 
