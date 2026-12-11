@@ -42,7 +42,7 @@ namespace horizon
             return true;
         }
 
-        std::cout << "Initializing Horizon Engine 0.14.7.1...\n";
+        std::cout << "Initializing Horizon Engine 0.14.7.2...\n";
 
         // 1. Create the window and OpenGL context.
         if (!window.create(width, height, title))
@@ -339,7 +339,7 @@ namespace horizon
 
                 // Footer.
                 const char* footer =
-                    "Horizon Engine 0.14.7.1  |  Windows";
+                    "Horizon Engine 0.14.7.2  |  Windows";
 
                 const ImVec2 footerSize =
                     ImGui::CalcTextSize(footer);
@@ -534,7 +534,7 @@ namespace horizon
         }
 
         std::cout << "\n================================\n";
-        std::cout << "     HORIZON ENGINE 0.14.7.1\n";
+        std::cout << "     HORIZON ENGINE 0.14.7.2\n";
         std::cout << "================================\n";
         std::cout << "WASD       - Move camera (when captured)\n";
         std::cout << "Mouse      - Look around (when captured)\n";
@@ -551,13 +551,21 @@ namespace horizon
         {
             const auto currentFrameTime = Clock::now();
 
-            float deltaTime =
+            const float rawDeltaTime =
                 std::chrono::duration<float>(
                     currentFrameTime - previousFrameTime
                 ).count();
 
             previousFrameTime = currentFrameTime;
-            deltaTime = std::min(deltaTime, 0.1f);
+
+            // Profile the real frame duration before clamping the value
+            // used by simulation and camera movement.
+            profiler.recordFrame(
+                static_cast<double>(rawDeltaTime)
+            );
+
+            const float deltaTime =
+                std::min(rawDeltaTime, 0.1f);
 
             window.pollEvents();
             input.update();
@@ -697,5 +705,15 @@ namespace horizon
     bool Engine::isRunning() const
     {
         return running;
+    }
+
+    Profiler& Engine::getProfiler() noexcept
+    {
+        return profiler;
+    }
+
+    const Profiler& Engine::getProfiler() const noexcept
+    {
+        return profiler;
     }
 }
