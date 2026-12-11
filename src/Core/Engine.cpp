@@ -519,7 +519,7 @@ namespace horizon
         initialized = true;
         running = true;
 
-        std::cout << "\nHorizon Engine 0.14.7.1 initialized successfully!\n";
+        std::cout << "\nHorizon Engine 0.14.7.2 initialized successfully!\n";
         std::cout << "Horizon Editor initialized!\n";
 
         return true;
