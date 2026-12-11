@@ -5,6 +5,7 @@
 #include "horizon/Camera.hpp"
 #include "horizon/Scene/World.hpp"
 #include "horizon/Renderer.hpp"
+#include "horizon/Core/Profiler.hpp"
 #include "horizon/Editor/Editor.hpp"
 
 #include <string>
@@ -31,6 +32,9 @@ namespace horizon
 
         bool isRunning() const;
 
+        Profiler& getProfiler() noexcept;
+        const Profiler& getProfiler() const noexcept;
+
     private:
         // Declaration order ensures correct reverse destruction.
         Window window;
@@ -39,6 +43,7 @@ namespace horizon
         World world;
         Renderer renderer;
         Editor editor;
+        Profiler profiler;
 
         bool running;
         bool initialized;
